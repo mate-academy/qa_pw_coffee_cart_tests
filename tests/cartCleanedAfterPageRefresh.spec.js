@@ -1,6 +1,15 @@
 import { test, expect } from '@playwright/test';
 
 test('Cart cleaned after page refresh', async ({ page }) => {
+  await page.goto('https://coffee-cart.app/');
+  await page.getByTestId('Cappuccino').click();
+  await page.getByLabel('Cart page').click();
+  await page.waitForURL('https://coffee-cart.app/cart');
+
+  const cappuchItem =page.getByRole('listitem').filter({ hasText: 'Cappuccino' });
+  await expect(cappuchItem).toBeVisible();
+
+  await page.reload();
   /*
   Test:
   1. Open the Coffee Cart menu page https://coffee-cart.app/
