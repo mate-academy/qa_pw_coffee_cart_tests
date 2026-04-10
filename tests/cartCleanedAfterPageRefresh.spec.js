@@ -1,16 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('Cart cleaned after page refresh', async ({ page }) => {
-  await page.goto('https://coffee-cart.app/');
-  await page.getByTestId('Cappuccino').click();
-  await page.getByLabel('Cart page').click();
-  await page.waitForURL('https://coffee-cart.app/cart');
-
-  const cappuchItem =page.getByRole('listitem').filter({ hasText: 'Cappuccino' });
-  await expect(cappuchItem).toBeVisible();
-
-  await page.reload();
-  /*
+    /*
   Test:
   1. Open the Coffee Cart menu page https://coffee-cart.app/
   2. Click on the "Cappuccino" cup
@@ -26,4 +17,16 @@ test('Cart cleaned after page refresh', async ({ page }) => {
   2. Use filter({hasText: "ItemName"}) to find the required drink row.
     Do not rely on the exact order of the drinks. 
   */
+  
+  await page.goto('https://coffee-cart.app/');
+  await page.getByTestId('Cappuccino').click();
+  await page.getByLabel('Cart').click();
+  await page.waitForURL('https://coffee-cart.app/cart');
+
+  const cappuchItem =page.getByRole('listitem').filter({ hasText: 'Cappuccino' });
+  await expect(cappuchItem).toBeVisible();
+
+  await page.reload();
+  await expect(cappuchItem).toBeHidden();
+  await expect(page.getByText('No coffee, go add some.')).toBeVisible();
 });
