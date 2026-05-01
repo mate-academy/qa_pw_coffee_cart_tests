@@ -20,4 +20,20 @@ test('Cart updated after clicking minus for drinks', async ({ page }) => {
     1. Use filter({hasText: "ItemName"}) to find the required drink row. 
       Do not rely on the exact order of the drinks. 
   */
+
+  await page.goto('https://coffee-cart.app/');
+  await page.getByTestId('Cappuccino').click();
+  await page.getByTestId('Espresso').click();
+  await page.getByLabel('Cart').click();
+  await page.waitForURL('https://coffee-cart.app/cart');
+
+  const espressoItem =page.getByRole('listitem').filter({ hasText: 'Espresso' });
+  await expect(espressoItem).toBeVisible();
+  await espressoItem.getByRole('button', { name: 'Remove one Espresso' }).click();
+
+  const cappuccinoItem =page.getByRole('listitem').filter({ hasText: 'Cappuccino' });
+  await expect(cappuccinoItem).toBeVisible();
+  await cappuccinoItem.getByRole('button', { name: 'Remove one Cappuccino' }).click();
+
+  await expect(page.getByText('No coffee, go add some.')).toBeVisible();
 });
